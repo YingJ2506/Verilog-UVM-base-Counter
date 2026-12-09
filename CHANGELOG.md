@@ -1,0 +1,58 @@
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+### Planned
+- C-01 ~ C-09: class-based UVM migration (`uvmtb/`), TLM, functional coverage, multi-seed regression.
+
+## [1.0.0] - 2025-09-07
+
+### Added
+- `rtl/counter_dut.sv`: 8-bit up/down counter with asynchronous active-low reset, wrap at 0/255.
+- Module-based UVM mapping:
+  - `tb/counter_transaction.sv`: randomized transaction pool (`$urandom`), monotonic transaction IDs.
+  - `tb/counter_sequence.sv`: 15-transaction flow with `start_driving` / `driving_done` handshake.
+  - `tb/counter_driver.sv`: fetches transactions and drives DUT inputs.
+  - `tb/counter_monitor.sv`: 1-stage delay pipeline (`en_dly`, `mode_dly`, `count_out_dly`) for cycle-accurate tuples.
+  - `tb/counter_scoreboard.sv`: reference model with wrap-aware prediction, pass/fail counters, final report.
+  - `tb/counter_environment.sv`: component wiring plus run/shutdown phase control.
+  - `tb/counter_tb.sv`: top-level clock/reset, DUT, environment, pool, scoreboard.
+- `docs/architecture.md`: block diagram, component responsibilities, transaction lifecycle, v2.0 layer plan.
+- `docs/waveform_analysis.md`: up/down/hold/wrap/handshake/alignment/shutdown timing diagrams.
+- `docs/design_decisions.md`: 8 decisions (DD-CUVM-001 ~ 008).
+- `docs/debug_log.md`: 6 debug records (DBG-CUVM-001 ~ 006).
+- `uvmtb/README.md`: planned class-based UVM directory layout.
+- `sim/scripts/eda_playground_template.txt`: copy-paste setup for EDA Playground.
+
+### Fixed
+- Scoreboard off-by-one caused by monitor sampling inputs before the count reacted; fixed with delay pipeline.
+- Driver re-driving the same transaction; fixed by clearing `driving_done` in the idle branch.
+- Simulation continuing after the sequence finished; fixed by disabling monitor/sequence at `sequence_done`.
+- Redundant `trans_id` array and 16-bit temporaries for 1-bit `en`/`mode`; narrowed declarations.
+
+### Known Limitations
+- Icarus Verilog cannot elaborate the class-based UVM environment; v1.0 uses a module-based mapping.
+- `counter_monitor` is hard-coded to 8-bit `count_out`; parameterization is part of v2.0.
+- No functional coverage yet; `covergroup` is planned for C-06.
+- Waveform PNGs are not captured in this repository snapshot.
+
+## [0.9.0] - 2025-08-26
+
+### Attempted
+- Class-based testbench with `interface`, `virtual interface`, `class`, `randomize()`.
+- Abandoned due to Icarus Verilog limitations and draft-code errors; archived under `local_ref/legacy/class_based_draft/`.
+
+---
+
+## Version History Summary
+
+| Version | Milestone | Key Change |
+|---------|-----------|------------|
+| v0.9 | Class-based draft | interface + class environment (not runnable on Icarus) |
+| v1.0 | Module-based UVM | transaction/sequence/driver/monitor/scoreboard/env, 15 random transactions, `fail_count=0` |
+| v2.0 (target) | Class-based UVM | `uvm_*` components, TLM, coverage, regression |

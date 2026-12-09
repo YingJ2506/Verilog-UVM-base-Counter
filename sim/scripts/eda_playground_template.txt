@@ -1,0 +1,81 @@
+# ============================================================
+# EDA Playground Template - Counter UVM (v1.0)
+# https://www.edaplayground.com/
+# Language: SystemVerilog | Simulator: Icarus Verilog | EPWave: on
+# Compile options: -g2012
+# ============================================================
+
+# ------------------------------------------------------------
+# 1. Design pane
+# ------------------------------------------------------------
+# rtl/counter_dut.sv
+
+# ------------------------------------------------------------
+# 2. Testbench pane - paste in this order
+# ------------------------------------------------------------
+# tb/counter_transaction.sv
+# tb/counter_sequence.sv
+# tb/counter_driver.sv
+# tb/counter_monitor.sv
+# tb/counter_scoreboard.sv
+# tb/counter_environment.sv
+# tb/counter_tb.sv
+
+# ------------------------------------------------------------
+# 3. Expected console output (15 transactions)
+# ------------------------------------------------------------
+# ---Start TEST---
+# [ENV] Starting test environment...
+# [SEQUENCE] Starting sequence 1/15
+# [TRANSACTION] Created trans_id=0, en=1, mode=0
+# [DRIVER] @... Driving trans_id=0: en=1, mode=0
+# [MONITOR] @... Observed: en=0, mode=0, count_out=0
+# ...
+# [SEQUENCE] All sequences completed
+# [ENV] Test environment completed
+# [SCOREBOARD FINAL REPORT] === TEST PASSED === PASS COUNT: N
+# ---End TEST---
+
+# ------------------------------------------------------------
+# 4. Waveform signals to watch (EPWave)
+# ------------------------------------------------------------
+# clk, rst_n
+# en, mode
+# count_out
+# start_driving, driving_done
+# start_seq, seq_done
+# mon_enable
+# en_dly, mode_dly, count_out_dly
+
+# ------------------------------------------------------------
+# 5. Common issues
+# ------------------------------------------------------------
+# - "Unknown module type: counter_dut"
+#   -> paste rtl/counter_dut.sv into the Design pane
+#
+# - Class / interface errors
+#   -> v1.0 is module-based; do not paste uvmtb/ class drafts here
+#
+# - No final report
+#   -> ensure counter_environment and counter_scoreboard are both instantiated
+#      in top_tb, and the simulation runs past env.seq_done + 10 clocks
+#
+# - Scoreboard fails immediately
+#   -> verify en_dly/mode_dly/count_out_dly are connected (DBG-CUVM-001)
+#
+# - $urandom produces the same sequence every run
+#   -> Icarus seeds deterministically; change the seed or add +define+SEED
+
+# ------------------------------------------------------------
+# 6. Quick parameter sweep
+# ------------------------------------------------------------
+# WIDTH = 4, 8, 16 (change counter_dut parameter and TB width)
+# max_sequences = 15 (counter_sequence.sv)
+# clock period = 10 ns (counter_tb.sv: always #5 clk = ~clk)
+
+# ------------------------------------------------------------
+# 7. Local reference model
+# ------------------------------------------------------------
+# expected = last_en ? (last_mode ? wrap_inc(last_count) : wrap_dec(last_count))
+#                    : last_count
+# compare only when obs_en == 1

@@ -1,0 +1,63 @@
+`timescale 1ns/1ps
+
+// ============================================================
+// counter_tb - top-level testbench (v1.0)
+//   Instantiates DUT, environment, transaction pool and
+//   scoreboard; generates clock/reset; waits for the sequence
+//   to finish, then drains 10 cycles and calls $finish.
+// ============================================================
+module top_tb #(
+    parameter WIDTH = 8
+);
+    logic             clk;
+    logic             rst_n;
+    logic             en;
+    logic             mode;
+    logic [WIDTH-1:0] count_out;
+
+    // DUT
+    counter_dut dut(
+        .clk      (clk),
+        .rst_n    (rst_n),
+        .en       (en),
+        .mode     (mode),
+        .count_out(count_out)
+    );
+
+    // Verification environment
+    counter_environment env(
+        .clk      (clk),
+        .rst_n    (rst_n),
+        .en       (en),
+        .mode     (mode),
+        .count_out(count_out)
+    );
+
+    // Transaction pool (factory stand-in)
+    counter_transaction trans_pool();
+
+    // Scoreboard
+    counter_scoreboard scoreboard();
+
+    initial begin
+        $dumpfile("dump.vcd");
+        $dumpvars(0, top_tb);
+        $display("---Start TEST---");
+
+        clk   = 0;
+        rst_n = 0;
+        repeat (2) @(posedge clk);
+
+        rst_n = 1;
+        repeat (2) @(posedge clk);
+
+        wait (env.seq_done);
+
+        repeat (10) @(posedge clk);
+        $display("---End TEST---");
+        $finish;
+    end
+
+    // Clock generation: 10 ns period
+    always #5 clk = ~clk;
+endmodule
