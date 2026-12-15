@@ -86,7 +86,7 @@
 | Task | 版本 | 聚焦 | 技術挑戰 |
 |------|------|------|----------|
 | **C-10** | **v1.1** | **WIDTH 參數化傳遞** ✅ Done | Monitor/Scoreboard 吃參數、支援 4/8/16 bit、環繞邏輯參數化 |
-| **C-11** | **v1.1** | **導向測試 + 邊界測試** | 環繞、背靠背、reset 中斷、特定序列；補足隨機測試的盲區 |
+| **C-11** | **v1.1** | **導向測試 + 邊界測試** ✅ Done (code) | 環繞、背靠背、模式切換、保持；test_mode=1 啟用導向序列 |
 | **C-12** | **v1.1** | **SVA 協定檢查器** | `bind` 模組、Start/Stop/模式/環繞/Line-held 違規斷言 |
 | **C-13** | **v1.2** | **進階驗證/覆蓋率/回歸** | 多 seed、CI 友善腳本、功能覆蓋率（視 Icarus 支援度） |
 | **C-01** | **v2.0** | Transaction Class | `uvm_sequence_item`、`rand en/mode`、`convert2string` |

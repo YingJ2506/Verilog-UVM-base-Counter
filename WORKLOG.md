@@ -38,6 +38,21 @@
 - 需重新在 EDA Playground 跑通，確認 `=== TEST PASSED ===` 仍成立
 - 建議測試 WIDTH=4 與 WIDTH=8，確認環繞邏輯正確（4-bit: 15→0, 0→15）
 
+### 2026-12-15 | v1.1 C-11 導向測試 + 邊界測試
+
+**目標**：在 `counter_transaction` 加入 `test_mode` 輸入，支援導向測試序列（非純隨機），涵蓋上數環繞、下數環繞、保持、模式切換等邊界情況。
+
+### 執行動作
+1. `tb/counter_transaction.sv`：加 `input logic test_mode`；新增 `create_directed_transaction()` task，預定義 15 筆導向序列（up×3, down×3, hold×2, up×2, down×2, up×1, down×1, hold×1）；`get_transaction()` 根據 `test_mode` 分派 random 或 directed
+2. `tb/counter_tb.sv`：加 `logic test_mode` 寄存器，預設 `test_mode = 0`（隨機，向後相容）；實例化 `counter_transaction` 時連接 `.test_mode(test_mode)`
+3. `tb/counter_tb_all.sv`：同步以上兩個模組的合併版本
+4. `counter_driver`、`counter_environment`：**無需改動**（介面不變，`get_transaction` 簽名相同）
+
+### 驗證方式
+- **隨機模式（預設）**：`test_mode = 0`，行為與 v1.0/v1.1 C-10 相同
+- **導向模式**：在 `counter_tb.sv` 初始區塊設 `test_mode = 1`，或在 EDA Playground 貼上後手動改為 1
+- 需在 EDA Playground 跑通，確認 `=== TEST PASSED ===` 仍成立
+
 ### 待辦
 - [x] EDA Playground 驗證通過（PASS COUNT: 25，v1.0）
 - [x] WIDTH=4 驗證通過（15→0 正確變化）
@@ -46,7 +61,9 @@
 - [x] C-10 WIDTH 參數化傳遞（程式碼已改，EDA Playground 驗證通過）
 - [x] Commit + Push C-10 變更
 - [x] 波型圖片 Commit + Push（counter-1.1-width4.png, counter-1.1-width8.png）
-- [ ] 啟動 C-11：導向測試 + 邊界測試
+- [x] C-11 導向測試 + 邊界測試（程式碼已改，待 EDA Playground 驗證）
+- [ ] Commit + Push C-11 變更（等您確認 EDA Playground 跑通後）
+- [ ] 啟動 C-12：SVA 協定檢查器
 
 ---
 

@@ -14,6 +14,7 @@ module counter_tb #(
     logic             en;
     logic             mode;
     logic [WIDTH-1:0] count_out;
+    logic             test_mode;  // 0: random (default), 1: directed boundary tests
 
     // DUT
     counter_dut dut(
@@ -34,7 +35,9 @@ module counter_tb #(
     );
 
     // Transaction pool (factory stand-in)
-    counter_transaction trans_pool();
+    counter_transaction trans_pool(
+        .test_mode(test_mode)
+    );
 
     // Scoreboard
     counter_scoreboard scoreboard();
@@ -46,6 +49,7 @@ module counter_tb #(
 
         clk   = 0;
         rst_n = 0;
+        test_mode = 0;   // default: random test; set to 1 for directed boundary tests
         repeat (2) @(posedge clk);
 
         rst_n = 1;

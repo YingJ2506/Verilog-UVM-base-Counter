@@ -9,9 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Completed (v1.1 - Module-based Enhancement)
 - C-10: WIDTH parameter propagation to monitor/scoreboard (support 4/8/16 bit). All `[7:0]` → `[WIDTH-1:0]`, `255` → `MAX_COUNT = (2**WIDTH) - 1`.
+- C-11: Directed tests + boundary tests. Added `test_mode` input to `counter_transaction`; directed sequence: up×3, down×3, hold×2, up×2, down×2, up×1, down×1, hold×1. Set `test_mode=1` in `counter_tb` to enable.
 
 ### Planned (v1.1 continued)
-- C-11: Directed tests + boundary tests (wrap, back-to-back, reset interrupt, specific sequences).
 - C-12: SVA protocol checker (`bind` module: enable/mode/wrap/line-held assertions).
 
 ### Planned (v1.2 - Module-based Advanced)
