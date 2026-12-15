@@ -7,8 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-### Planned
+### Planned (v1.1 - Module-based Enhancement)
+- C-10: WIDTH parameter propagation to monitor/scoreboard (support 4/8/16 bit).
+- C-11: Directed tests + boundary tests (wrap, back-to-back, reset interrupt, specific sequences).
+- C-12: SVA protocol checker (`bind` module: enable/mode/wrap/line-held assertions).
+
+### Planned (v1.2 - Module-based Advanced)
+- C-13: Multi-seed regression, CI-friendly scripts, functional coverage (if Icarus supports covergroup).
+
+### Planned (v2.0 - Class-based UVM Migration)
 - C-01 ~ C-09: class-based UVM migration (`uvmtb/`), TLM, functional coverage, multi-seed regression.
+- **Branch Strategy**: v2.0 developed on separate branch `v2.0-class-based` (or new repo), **not on `main`**.
+- **Simulator Requirement**: VCS / Questa (class-capable); EDA Playground (Icarus) cannot run class-based UVM.
 
 ## [1.0.0] - 2025-09-07
 
@@ -37,9 +47,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Known Limitations
 - Icarus Verilog cannot elaborate the class-based UVM environment; v1.0 uses a module-based mapping.
-- `counter_monitor` is hard-coded to 8-bit `count_out`; parameterization is part of v2.0.
-- No functional coverage yet; `covergroup` is planned for C-06.
-- Waveform PNGs are not captured in this repository snapshot.
+- `counter_monitor` is hard-coded to 8-bit `count_out`; parameterization is planned for v1.1 (C-10).
+- No functional coverage yet; `covergroup` is planned for v1.2 (C-13) or v2.0 (C-06) depending on Icarus support.
 
 ## [0.9.0] - 2025-08-26
 
@@ -55,4 +64,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 |---------|-----------|------------|
 | v0.9 | Class-based draft | interface + class environment (not runnable on Icarus) |
 | v1.0 | Module-based UVM | transaction/sequence/driver/monitor/scoreboard/env, 15 random transactions, `fail_count=0` |
-| v2.0 (target) | Class-based UVM | `uvm_*` components, TLM, coverage, regression |
+| v1.1 (target) | Module-based Enhancement | WIDTH parameterization, directed tests, SVA assertions |
+| v1.2 (target) | Module-based Advanced | Multi-seed regression, coverage, CI scripts |
+| v2.0 (target) | Class-based UVM | `uvm_*` components, TLM, coverage, regression (on separate branch) |

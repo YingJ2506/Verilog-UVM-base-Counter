@@ -6,7 +6,7 @@
 //   scoreboard; generates clock/reset; waits for the sequence
 //   to finish, then drains 10 cycles and calls $finish.
 // ============================================================
-module top_tb #(
+module counter_tb #(
     parameter WIDTH = 8
 );
     logic             clk;
@@ -40,8 +40,8 @@ module top_tb #(
     counter_scoreboard scoreboard();
 
     initial begin
-        $dumpfile("dump.vcd");
-        $dumpvars(0, top_tb);
+        $dumpfile("counter_tb.vcd");
+        $dumpvars(0, counter_tb);
         $display("---Start TEST---");
 
         clk   = 0;
