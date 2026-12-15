@@ -2,7 +2,7 @@
 
 **SystemVerilog · Module-based UVM Mapping · Driver/Monitor/Scoreboard · 隨機交易 · 自動比對**  
 **環境**：EDA Playground (Icarus Verilog + EPWave)  
-**狀態**：v1.0 Module-based 完成 · 目標：Class-based UVM + TLM + Coverage + Regression  
+**狀態**：**v1.0 Module-based 已驗證** ✅ · 目標：v1.1 參數化/SVA → v1.2 進階驗證 → v2.0 Class-based UVM + TLM + Coverage + Regression  
 **結構**：`rtl/` `tb/` `uvmtb/` `sim/` `docs/` `local_ref/` — 專案自包含
 
 ---
@@ -75,22 +75,35 @@ DUT 的計數在輸入後的下一拍才更新。Monitor 若同時取樣 `en`/`m
 
 | 檢查項目 | 方法 | 結果 |
 |----------|------|------|
-| 向上計數 | `mode=1`，連續 enabled 週期 | PASS |
-| 向下計數 | `mode=0`，連續 enabled 週期 | PASS |
-| 保持 | `en=0` | PASS |
-| 上數環繞 | 255 → 0 | PASS |
-| 下數環繞 | 0 → 255 | PASS |
-| 隨機交易 | 15 筆 `$urandom` 組合 | PASS，`fail_count=0` |
-| 握手 | 每筆交易一次 `start_driving` / `driving_done` | PASS |
-| 收尾 | `sequence_done` 後 monitor/sequence 關閉 | PASS |
-| 比對時序 | Monitor 延遲管線 + scoreboard 預測 | PASS |
+| 向上計數 | `mode=1`，連續 enabled 週期 | ✅ PASS |
+| 向下計數 | `mode=0`，連續 enabled 週期 | ✅ PASS |
+| 保持 | `en=0` | ✅ PASS |
+| 上數環繞 | 255 → 0 | ✅ PASS |
+| 下數環繞 | 0 → 255 | ✅ PASS |
+| 隨機交易 | 15 筆 `$urandom` 組合 | ✅ PASS，`fail_count=0` |
+| 握手 | 每筆交易一次 `start_driving` / `driving_done` | ✅ PASS |
+| 收尾 | `sequence_done` 後 monitor/sequence 關閉 | ✅ PASS |
+| 比對時序 | Monitor 延遲管線 + scoreboard 預測 | ✅ PASS |
+| **EDA Playground 實測** | Icarus Verilog + EPWave | ✅ **PASS COUNT: 25**（2026-12-15 驗證） |
 
-模擬輸出：
+模擬輸出（實測）：
 
 ```text
-[SCOREBOARD FINAL REPORT] === TEST PASSED === PASS COUNT: <N>
+---Start TEST---
+[ENV] Starting test environment...
+[SEQUENCE] Starting sequence 1/15
+[TRANSACTION] Created trans_id=0, en=0, mode=1
+[DRIVER] @65000 Driving trans_id=0: en=0, mode=1
+[MONITOR] @75000 Observed: en=0, mode=1, count_out=0
+...
+[SEQUENCE] All sequences completed
+[ENV] Test environment completed
+[SCOREBOARD FINAL REPORT] === TEST PASSED === PASS COUNT: 25
 ---End TEST---
 ```
+
+> **驗證連結**：[EDA Playground Run #j4Da](https://www.edaplayground.com/x/j4Da)  
+> **波型截圖**：`sim/waveforms/` 9 張關鍵時序圖已完成
 
 ---
 
@@ -126,11 +139,22 @@ DUT 的計數在輸入後的下一拍才更新。Monitor 若同時取樣 `en`/`m
 
 ## 快速開始（EDA Playground）
 
+### 推薦方式：單一檔案貼上（Option A）
+
 ```text
 1. 開啟 https://www.edaplayground.com/
 2. Language: SystemVerilog；Simulator: Icarus Verilog；勾選 EPWave
-3. 依序貼上（或上傳）下列檔案：
-   rtl/counter_dut.sv
+3. Design pane 貼上：rtl/counter_dut.sv
+4. Testbench pane 貼上：tb/counter_tb_all.sv（單一檔案，內含全部 7 個 TB 模組）
+5. Compile options: -g2012
+6. Run → Console 觀察 PASS/FAIL，EPWave 觀察握手與計數
+```
+
+### 替代方式：多檔案依序貼上（Option B）
+
+```text
+3. Design pane 貼上：rtl/counter_dut.sv
+4. Testbench pane 依序貼上：
    tb/counter_transaction.sv
    tb/counter_sequence.sv
    tb/counter_driver.sv
@@ -138,8 +162,8 @@ DUT 的計數在輸入後的下一拍才更新。Monitor 若同時取樣 `en`/`m
    tb/counter_scoreboard.sv
    tb/counter_environment.sv
    tb/counter_tb.sv
-4. Compile options: -g2012
-5. Run → Console 觀察 PASS/FAIL，EPWave 觀察握手與計數
+5. Compile options: -g2012
+6. Run → Console 觀察 PASS/FAIL，EPWave 觀察握手與計數
 ```
 
 核心測試片段：

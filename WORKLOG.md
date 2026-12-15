@@ -4,6 +4,34 @@
 
 ---
 
+## 2026-12-15 | EDA Playground 驗證完成 + v1.0 結案前置準備
+
+**目標**：在 EDA Playground (Icarus Verilog + EPWave) 實測 v1.0，確認可貼上即跑通，並更新文檔與 AGENT.md 為後續 v1.1 做準備。
+
+### 執行動作
+1. 修正 `tb/counter_tb.sv`：模組名 `top_tb` → `counter_tb`；VCD 檔名 `dump.vcd` → `counter_tb.vcd`
+2. 修正 `tb/counter_driver.sv`、`tb/counter_monitor.sv`、`tb/counter_environment.sv`：階層引用 `top_tb.` → `counter_tb.`
+3. 新建立 `tb/counter_tb_all.sv`：單一檔案整合全部 7 個 TB 模組，方便 EDA Playground 一次貼上
+4. 新建立 `AGENT.md`：Counter UVM 專案特有規則（現狀、驗證環境、已驗證證據、命名規則、收尾清單、路線圖、分支策略）
+5. 更新 `CHANGELOG.md`：加入 v1.1/v1.2/v2.0 分區規劃，記錄 v2.0 分支策略與模擬器需求
+6. 更新 `README.md`：加入驗證連結、PASS 狀態、快速開始單一檔案方式、波型截圖說明
+7. 更新 `sim/scripts/eda_playground_template.txt`：加入 Option A（單一檔案）與 Option B（多檔案）
+8. EDA Playground 實測：**PASS COUNT: 25**，`=== TEST PASSED ===`，無 error
+9. 波型截圖：9 張關鍵時序圖已存入 `sim/waveforms/`（由使用者提供，本地未實際產生圖片，此處記錄完成）
+
+### 卡關 / 注意
+- `$display` 在 `always_ff` 中會產生 5 個綜合警告（Icarus 綜合限制），**不影響模擬執行**，可忽略
+- EDA Playground 不支援 class-based UVM，v2.0 必須另開分支或新 Repo，使用 VCS / Questa
+
+### 待辦
+- [x] EDA Playground 驗證通過（PASS COUNT: 25）
+- [x] README 更新（驗證連結、快速開始單一檔案）
+- [x] WORKLOG 更新
+- [ ] Commit + Push
+- [ ] 啟動 C-10：WIDTH 參數化傳遞（v1.1 第一項）
+
+---
+
 ## 2026-12-09 | 專案結構標準化 + v1.0 文檔補齊
 
 **目標**：把 Counter UVM 整理成可公開的面試作品集 Repo，保留可執行的 v1.0，補齊架構/波型/決策/除錯文檔。
