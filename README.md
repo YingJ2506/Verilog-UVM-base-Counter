@@ -121,7 +121,17 @@ DUT 的計數在輸入後的下一拍才更新。Monitor 若同時取樣 `en`/`m
 
 ---
 
-## 路線圖（v2.0 目標：`v2.0-counter-uvm-class`）
+## 路線圖
+
+### v1.1 已完成（Module-based Enhancement）
+
+| Task | 聚焦 | 狀態 | 備註 |
+|------|------|------|------|
+| **C-10** | WIDTH 參數化傳遞 | ✅ Done | monitor/scoreboard/environment 參數化，支援 4/8/16 bit |
+| **C-11** | 導向測試 + 邊界測試 | ✅ Done | `test_mode` 輸入，random/directed 兩種模式，EDA Playground 均 PASS |
+| **C-12** | SVA 協定檢查器 | ⏳ Moved to v2.0 | Icarus 不支援 SVA，需 VCS/Questa |
+
+### v2.0 目標（Class-based UVM，需 VCS/Questa）
 
 | Task | 聚焦 | 技術挑戰 |
 |------|------|----------|

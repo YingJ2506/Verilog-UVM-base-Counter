@@ -63,18 +63,31 @@
 3. **EDA Playground 編譯失敗**：`concurrent_assertion_item not supported` — Icarus Verilog 不支援 SVA
 4. **決策**：移除 `counter_sva.sv` 與 `counter_tb_all.sv` 中的 SVA 內容，C-12 移至 v2.0（需 VCS/Questa 等 class-capable 模擬器）
 
+## 2026-12-15 | v1.1 結案
+
+**v1.1 已全部完成，E DA Playground 實測通過，可結案。**
+
+### v1.1 完成項目
+| Task | 內容 | 狀態 | 驗證結果 |
+|------|------|------|----------|
+| C-10 | WIDTH 參數化傳遞（monitor/scoreboard/environment） | ✅ 完成 | EDA Playground PASS，WIDTH=4 (15→0) 正確 |
+| C-11 | 導向測試 + 邊界測試（test_mode=0/1） | ✅ 完成 | EDA Playground PASS，random + directed 均通過 |
+| C-12 | SVA 協定檢查器 | ⏳ 移至 v2.0 | Icarus 不支援 SVA，需 VCS/Questa |
+
+### 執行動作
+1. `tb/counter_transaction.sv`：加入 `test_mode` 輸入，支援 random/directed 兩種模式
+2. `tb/counter_tb.sv`：加入 `test_mode` 寄存器，預設 0（random，向後相容）
+3. `tb/counter_tb_all.sv`：同步合併所有 TB 模組，方便 EDA Playground 一次貼上
+4. `tb/counter_sva.sv`：**已刪除**（Icarus 不支援 SVA，移至 v2.0）
+5. `AGENT.md` / `CHANGELOG.md` / `README.md` / `WORKLOG.md`：更新 v1.1 完成狀態與 v2.0 規劃
+
+### EDA Playground 驗證
+- 隨機模式（test_mode=0）：`=== TEST PASSED === PASS COUNT: 25`
+- 導向模式（test_mode=1）：`=== TEST PASSED === PASS COUNT: 36`
+- WIDTH=4：環繞 15→0、0→15 正確
+- 波型截圖：`sim/waveforms/counter-1.1-width4.png`、`counter-1.1-width8.png`、`counter-1.1-testmode1.png`
+
 ### 待辦
-- [x] EDA Playground 驗證通過（PASS COUNT: 25，v1.0）
-- [x] WIDTH=4 驗證通過（15→0 正確變化）
-- [x] README 更新（驗證連結、快速開始單一檔案）
-- [x] WORKLOG 更新
-- [x] C-10 WIDTH 參數化傳遞（程式碼已改，EDA Playground 驗證通過）
-- [x] Commit + Push C-10 變更
-- [x] 波型圖片 Commit + Push（counter-1.1-width4.png, counter-1.1-width8.png）
-- [x] C-11 導向測試 + 邊界測試（程式碼已改，EDA Playground 驗證通過）
-- [x] Commit + Push C-11 變更
-- [x] C-12 SVA 協定檢查器：已移除（Icarus 不支援），移至 v2.0
-- [ ] Commit + Push C-12 移除變更（等您確認 EDA Playground 跑通後）
 - [ ] 啟動 v1.2：進階驗證（多 seed、覆蓋率、CI 腳本）
 
 ---
