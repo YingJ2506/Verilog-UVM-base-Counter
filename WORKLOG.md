@@ -95,6 +95,24 @@
 3. v2.0 說明壓縮為一句話：需商業模擬器 VCS / Questa，無授權則無法驗證
 4. 重點展示「現階段能做到且已測試通過」的內容
 
+## 2026-12-15 | 工作流共識寫入 workspace AGENT.md
+
+**調整內容**：
+1. 將本次討論產出的驗證與文件呈現共識寫入 workspace 根目錄 `AGENT.md`：
+   - Git 時機（強制）：驗證通過後才 Commit/Push，不提交未驗證程式碼
+   - README 呈現重點：優先展示「已完成且可驗證」內容，路線圖精簡，v2.0 需商業工具只寫一句條件說明
+   - 驗證覆蓋證據：Icarus 不支援 `covergroup`，改用「驗證覆蓋表格」代替百分比報告
+   - 工具限制提醒表：Icarus / Verilator / Yosys 的不支援項目與對策
+   - 每個 Repo 必備的可驗證證據表格（RTL 編譯、功能模擬、Scoreboard PASS、VCD 波型、Git Tag）
+2. 此共識適用於所有 Side Project（UART / FIFO / Counter UVM / Stock Index），後續 Session 進入任何專案皆可直接參考。
+
+### 其他文件檢查
+- `Counter_uvm_1/README.md`：已精簡，加入驗證覆蓋表格 ✅
+- `Counter_uvm_1/AGENT.md`：已更新 v1.1 完成狀態與 v2.0 分支策略 ✅
+- `Counter_uvm_1/CHANGELOG.md`：已記錄 C-10/C-11/C-12 狀態 ✅
+- `Counter_uvm_1/WORKLOG.md`：已記錄 v1.1 結案與本次調整 ✅
+- `Counter_uvm_1/sim/waveforms/`：3 張 PNG 已 commit（width4、width8、testmode1）；另一張中文檔名 PNG 未 commit（使用者決定不紀錄）
+
 ### 待辦
 - [ ] 啟動 v1.2：進階驗證（多 seed、覆蓋率、CI 腳本）- 視需要決定是否啟動
 
