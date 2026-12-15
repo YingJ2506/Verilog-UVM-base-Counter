@@ -2,7 +2,7 @@
 
 **SystemVerilog · Module-based UVM Mapping · Driver/Monitor/Scoreboard · 隨機交易 · 自動比對**  
 **環境**：EDA Playground (Icarus Verilog + EPWave)  
-**狀態**：**v1.0 Module-based 已驗證** ✅ · 目標：v1.1 參數化/SVA → v1.2 進階驗證 → v2.0 Class-based UVM + TLM + Coverage + Regression  
+**狀態**：**v1.0 Module-based 已驗證** ✅ · **v1.1 C-10 WIDTH 參數化已完成** ✅ · 目標：v1.1 C-11/C-12 → v1.2 進階驗證 → v2.0 Class-based UVM + TLM + Coverage + Regression  
 **結構**：`rtl/` `tb/` `uvmtb/` `sim/` `docs/` `local_ref/` — 專案自包含
 
 ---

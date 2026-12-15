@@ -10,7 +10,7 @@
 | 項目 | 內容 |
 |------|------|
 | **專案名** | Counter UVM — 模組化類 UVM 計數器驗證平台 |
-| **里程碑** | `v1.0-counter-uvm-module` 已完成並 Tag；目標 `v1.1` 參數化/導向測試/SVA → `v1.2` 進階驗證 → `v2.0-counter-uvm-class` |
+| **里程碑** | `v1.0-counter-uvm-module` 已完成並 Tag；`v1.1` C-10 WIDTH 參數化已完成 → `v1.1` C-11/C-12 進行中 → `v1.2` 進階驗證 → `v2.0-counter-uvm-class` |
 | **RTL 檔案** | `rtl/counter_dut.sv`（模組 `counter_dut`，參數化 `WIDTH=8`） |
 | **TB 檔案** | `tb/counter_transaction.sv`（交易池/Factory）<br>`tb/counter_sequence.sv`（測試流程/握手）<br>`tb/counter_driver.sv`（驅動 DUT）<br>`tb/counter_monitor.sv`（觀察/延遲對齊）<br>`tb/counter_scoreboard.sv`（參考模型/比對）<br>`tb/counter_environment.sv`（元件整合/階段控制）<br>`tb/counter_tb.sv`（Top TB：clock/reset、DUT、env、pool、scoreboard） |
 | **EDA Playground** | `https://www.edaplayground.com/`（貼上 `rtl/` + `tb/` 7 個檔案，Compile options: `-g2012`，勾選 EPWave） |
@@ -85,7 +85,7 @@
 
 | Task | 版本 | 聚焦 | 技術挑戰 |
 |------|------|------|----------|
-| **C-10** | **v1.1** | **WIDTH 參數化傳遞** | Monitor/Scoreboard 吃參數、支援 4/8/16 bit、環繞邏輯參數化 |
+| **C-10** | **v1.1** | **WIDTH 參數化傳遞** ✅ Done | Monitor/Scoreboard 吃參數、支援 4/8/16 bit、環繞邏輯參數化 |
 | **C-11** | **v1.1** | **導向測試 + 邊界測試** | 環繞、背靠背、reset 中斷、特定序列；補足隨機測試的盲區 |
 | **C-12** | **v1.1** | **SVA 協定檢查器** | `bind` 模組、Start/Stop/模式/環繞/Line-held 違規斷言 |
 | **C-13** | **v1.2** | **進階驗證/覆蓋率/回歸** | 多 seed、CI 友善腳本、功能覆蓋率（視 Icarus 支援度） |

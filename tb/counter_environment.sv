@@ -7,12 +7,14 @@
 //   starts the sequence, enables the monitor, and shuts both
 //   down after sequence_done.
 // ============================================================
-module counter_environment(
-    input  logic       clk,
-    input  logic       rst_n,
-    output logic       en,
-    output logic       mode,
-    input  logic [7:0] count_out
+module counter_environment #(
+    parameter WIDTH = 8
+)(
+    input  logic             clk,
+    input  logic             rst_n,
+    output logic             en,
+    output logic             mode,
+    input  logic [WIDTH-1:0] count_out
 );
     // Handshake / control
     logic start_seq, seq_done, start_drv, drv_done;

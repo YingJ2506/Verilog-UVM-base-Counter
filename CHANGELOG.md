@@ -7,8 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-### Planned (v1.1 - Module-based Enhancement)
-- C-10: WIDTH parameter propagation to monitor/scoreboard (support 4/8/16 bit).
+### Completed (v1.1 - Module-based Enhancement)
+- C-10: WIDTH parameter propagation to monitor/scoreboard (support 4/8/16 bit). All `[7:0]` → `[WIDTH-1:0]`, `255` → `MAX_COUNT = (2**WIDTH) - 1`.
+
+### Planned (v1.1 continued)
 - C-11: Directed tests + boundary tests (wrap, back-to-back, reset interrupt, specific sequences).
 - C-12: SVA protocol checker (`bind` module: enable/mode/wrap/line-held assertions).
 

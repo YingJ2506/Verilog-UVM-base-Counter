@@ -6,16 +6,18 @@
 //   so the transaction handed to the scoreboard pairs the
 //   inputs with the count they actually produced.
 // ============================================================
-module counter_monitor(
-    input logic       clk,
-    input logic       rst_n,
-    input logic       en,
-    input logic       mode,
-    input logic [7:0] count_out,
-    input logic       monitoring_enable
+module counter_monitor #(
+    parameter WIDTH = 8
+)(
+    input logic             clk,
+    input logic             rst_n,
+    input logic             en,
+    input logic             mode,
+    input logic [WIDTH-1:0] count_out,
+    input logic             monitoring_enable
 );
-    logic       en_dly, mode_dly;
-    logic [7:0] count_out_dly;
+    logic             en_dly, mode_dly;
+    logic [WIDTH-1:0] count_out_dly;
 
     always_ff @(posedge clk or negedge rst_n) begin
         if (!rst_n) begin

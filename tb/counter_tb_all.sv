@@ -123,16 +123,18 @@ endmodule
 // ============================================================
 // 4. counter_monitor - observes DUT inputs and output (v1.0)
 // ============================================================
-module counter_monitor(
-    input logic       clk,
-    input logic       rst_n,
-    input logic       en,
-    input logic       mode,
-    input logic [7:0] count_out,
-    input logic       monitoring_enable
+module counter_monitor #(
+    parameter WIDTH = 8
+)(
+    input logic             clk,
+    input logic             rst_n,
+    input logic             en,
+    input logic             mode,
+    input logic [WIDTH-1:0] count_out,
+    input logic             monitoring_enable
 );
-    logic       en_dly, mode_dly;
-    logic [7:0] count_out_dly;
+    logic             en_dly, mode_dly;
+    logic [WIDTH-1:0] count_out_dly;
 
     always_ff @(posedge clk or negedge rst_n) begin
         if (!rst_n) begin
@@ -161,11 +163,15 @@ endmodule
 // ============================================================
 // 5. counter_scoreboard - reference model + comparator (v1.0)
 // ============================================================
-module counter_scoreboard;
-    logic [7:0] expected_count;
-    logic [7:0] actual_count;
-    logic       last_mode, last_en;
-    logic [7:0] last_count;
+module counter_scoreboard #(
+    parameter WIDTH = 8
+);
+    localparam MAX_COUNT = (2**WIDTH) - 1;
+
+    logic [WIDTH-1:0] expected_count;
+    logic [WIDTH-1:0] actual_count;
+    logic             last_mode, last_en;
+    logic [WIDTH-1:0] last_count;
 
     integer pass_count, fail_count;
 
@@ -179,13 +185,13 @@ module counter_scoreboard;
     end
 
     // Called by the monitor once per observed cycle
-    task automatic add_observed_data(input logic obs_en, input logic obs_mode, input logic [7:0] obs_count);
+    task automatic add_observed_data(input logic obs_en, input logic obs_mode, input logic [WIDTH-1:0] obs_count);
         // Step 1: predict from the previous observed inputs
         if (last_en == 1) begin
             if (last_mode == 1) begin
-                expected_count = (last_count == 255) ? 0 : last_count + 1;
+                expected_count = (last_count == MAX_COUNT) ? 0 : last_count + 1;
             end else begin
-                expected_count = (last_count == 0) ? 255 : last_count - 1;
+                expected_count = (last_count == 0) ? MAX_COUNT : last_count - 1;
             end
         end else begin
             expected_count = last_count;
@@ -232,12 +238,14 @@ endmodule
 // ============================================================
 // 6. counter_environment - wires the verification components (v1.0)
 // ============================================================
-module counter_environment(
-    input  logic       clk,
-    input  logic       rst_n,
-    output logic       en,
-    output logic       mode,
-    input  logic [7:0] count_out
+module counter_environment #(
+    parameter WIDTH = 8
+)(
+    input  logic             clk,
+    input  logic             rst_n,
+    output logic             en,
+    output logic             mode,
+    input  logic [WIDTH-1:0] count_out
 );
     // Handshake / control
     logic start_seq, seq_done, start_drv, drv_done;

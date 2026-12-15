@@ -23,14 +23,32 @@
 - `$display` 在 `always_ff` 中會產生 5 個綜合警告（Icarus 綜合限制），**不影響模擬執行**，可忽略
 - EDA Playground 不支援 class-based UVM，v2.0 必須另開分支或新 Repo，使用 VCS / Questa
 
+### 2026-12-15 | v1.1 C-10 WIDTH 參數化傳遞
+
+**目標**：把 `counter_monitor`、`counter_scoreboard`、`counter_environment` 的 `count_out` 位寬從硬編碼 `[7:0]` 改為參數化 `[WIDTH-1:0]`，環繞上限從 `255` 改為 `MAX_COUNT = (2**WIDTH) - 1`，支援 4/8/16 bit。
+
+### 執行動作
+1. `tb/counter_monitor.sv`：加 `parameter WIDTH = 8`；`[7:0]` → `[WIDTH-1:0]`
+2. `tb/counter_scoreboard.sv`：加 `parameter WIDTH = 8`；加 `localparam MAX_COUNT = (2**WIDTH) - 1`；所有 `[7:0]` → `[WIDTH-1:0]`；`255` → `MAX_COUNT`
+3. `tb/counter_environment.sv`：加 `parameter WIDTH = 8`；`count_out [7:0]` → `[WIDTH-1:0]`
+4. `tb/counter_tb_all.sv`：同步以上三個模組的合併版本
+5. `tb/counter_tb.sv`：無需改動（已有 `parameter WIDTH = 8`，`count_out` 已為 `[WIDTH-1:0]`）
+
+### 驗證
+- 需重新在 EDA Playground 跑通，確認 `=== TEST PASSED ===` 仍成立
+- 建議測試 WIDTH=4 與 WIDTH=8，確認環繞邏輯正確（4-bit: 15→0, 0→15）
+
 ### 待辦
-- [x] EDA Playground 驗證通過（PASS COUNT: 25）
+- [x] EDA Playground 驗證通過（PASS COUNT: 25，v1.0）
 - [x] README 更新（驗證連結、快速開始單一檔案）
 - [x] WORKLOG 更新
-- [ ] Commit + Push
-- [ ] 啟動 C-10：WIDTH 參數化傳遞（v1.1 第一項）
+- [x] C-10 WIDTH 參數化傳遞（程式碼已改，待 EDA Playground 驗證）
+- [ ] Commit + Push C-10 變更
+- [ ] 啟動 C-11：導向測試 + 邊界測試
 
 ---
+
+### 2026-12-09 | 專案結構標準化 + v1.0 文檔補齊
 
 ## 2026-12-09 | 專案結構標準化 + v1.0 文檔補齊
 
