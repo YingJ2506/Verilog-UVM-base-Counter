@@ -6,20 +6,23 @@
 # ============================================================
 
 # ------------------------------------------------------------
-# 1. Design pane
+# Option A: Single-file TB (RECOMMENDED - copy once)
 # ------------------------------------------------------------
-# rtl/counter_dut.sv
+# 1. Design pane:     rtl/counter_dut.sv
+# 2. Testbench pane:  tb/counter_tb_all.sv   ← 只要貼這一個檔案
 
 # ------------------------------------------------------------
-# 2. Testbench pane - paste in this order
+# Option B: Multi-file TB (original 7 files)
 # ------------------------------------------------------------
-# tb/counter_transaction.sv
-# tb/counter_sequence.sv
-# tb/counter_driver.sv
-# tb/counter_monitor.sv
-# tb/counter_scoreboard.sv
-# tb/counter_environment.sv
-# tb/counter_tb.sv
+# 1. Design pane:     rtl/counter_dut.sv
+# 2. Testbench pane - paste in this order:
+#    tb/counter_transaction.sv
+#    tb/counter_sequence.sv
+#    tb/counter_driver.sv
+#    tb/counter_monitor.sv
+#    tb/counter_scoreboard.sv
+#    tb/counter_environment.sv
+#    tb/counter_tb.sv
 
 # ------------------------------------------------------------
 # 3. Expected console output (15 transactions)
