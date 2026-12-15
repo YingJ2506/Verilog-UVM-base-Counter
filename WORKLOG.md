@@ -40,10 +40,12 @@
 
 ### 待辦
 - [x] EDA Playground 驗證通過（PASS COUNT: 25，v1.0）
+- [x] WIDTH=4 驗證通過（15→0 正確變化）
 - [x] README 更新（驗證連結、快速開始單一檔案）
 - [x] WORKLOG 更新
-- [x] C-10 WIDTH 參數化傳遞（程式碼已改，待 EDA Playground 驗證）
-- [ ] Commit + Push C-10 變更
+- [x] C-10 WIDTH 參數化傳遞（程式碼已改，EDA Playground 驗證通過）
+- [x] Commit + Push C-10 變更
+- [x] 波型圖片 Commit + Push（counter-1.1-width4.png, counter-1.1-width8.png）
 - [ ] 啟動 C-11：導向測試 + 邊界測試
 
 ---
