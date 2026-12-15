@@ -111,39 +111,43 @@ DUT 的計數在輸入後的下一拍才更新。Monitor 若同時取樣 `en`/`m
 
 | 文檔 | 內容 |
 |------|------|
-| `docs/architecture.md` | 系統區塊圖、元件職責、交易生命週期、握手時序、scoreboard 演算法、v2.0 分層 |
+| `docs/architecture.md` | 系統區塊圖、元件職責、交易生命週期、握手時序、scoreboard 演算法 |
 | `docs/waveform_analysis.md` | 上數/下數/保持/環繞/握手/監看對齊/收尾時序圖與異常彙總 |
-| `docs/design_decisions.md` | 8 大決策（DD-CUVM-001 ~ 008）：模組化妥協、交易池、握手、延遲對齊、預測模型、階段控制、封裝取捨、TLM 遷移 |
+| `docs/design_decisions.md` | 8 大決策（DD-CUVM-001 ~ 008）：模組化妥協、交易池、握手、延遲對齊、預測模型、階段控制、封裝取捨 |
 | `docs/debug_log.md` | 6 筆除錯完整記錄：DBG-CUVM-001（比對錯位）→ 006（class-based 草案） |
-| `uvmtb/README.md` | v2.0 class-based UVM 目錄規劃與遷移對照 |
-| `CHANGELOG.md` | v1.0 變更摘要（Keep a Changelog） |
+| `uvmtb/README.md` | v2.0 class-based UVM 目錄規劃（需商業模擬器 VCS/Questa） |
+| `CHANGELOG.md` | v1.0/v1.1 變更摘要（Keep a Changelog） |
 | `WORKLOG.md` | 逐日思考 / 決策 / AI 互動軌跡 |
 
 ---
 
-## 路線圖
+## 驗證覆蓋（已完成測試項目）
 
-### v1.1 已完成（Module-based Enhancement）
+以下為在 Icarus Verilog + EDA Playground 環境下已執行並通過的測試項目：
 
-| Task | 聚焦 | 狀態 | 備註 |
+| 驗證項目 | 測試方式 | 結果 | 備註 |
+|----------|----------|------|------|
+| 向上計數 | 隨機 + 導向 | ✅ PASS | mode=1, en=1 |
+| 向下計數 | 隨機 + 導向 | ✅ PASS | mode=0, en=1 |
+| 保持 | 導向 (en=0) | ✅ PASS | count_out 不變 |
+| 上數環繞 | 導向 (255 → 0) | ✅ PASS | 單週期環繞 |
+| 下數環繞 | 導向 (0 → 255) | ✅ PASS | 單週期環繞 |
+| 握手協議 | 隨機 + 導向 | ✅ PASS | start_driving / driving_done 一一配對 |
+| Reset 清零 | 隨機 + 導向 | ✅ PASS | rst_n=0 → count_out=0 |
+| 收尾機制 | 隨機 + 導向 | ✅ PASS | sequence_done 後乾淨結束 |
+| WIDTH=4 驗證 | 導向 (15 → 0) | ✅ PASS | 參數化正確 |
+
+---
+
+## 路線圖（簡要）
+
+| 版本 | 內容 | 狀態 | 條件 |
 |------|------|------|------|
-| **C-10** | WIDTH 參數化傳遞 | ✅ Done | monitor/scoreboard/environment 參數化，支援 4/8/16 bit |
-| **C-11** | 導向測試 + 邊界測試 | ✅ Done | `test_mode` 輸入，random/directed 兩種模式，EDA Playground 均 PASS |
-| **C-12** | SVA 協定檢查器 | ⏳ Moved to v2.0 | Icarus 不支援 SVA，需 VCS/Questa |
+| **v1.0** | Module-based UVM 基線 | ✅ 已完成 | Icarus Verilog (EDA Playground) |
+| **v1.1** | WIDTH 參數化 + 導向測試 | ✅ 已完成 | Icarus Verilog (EDA Playground) |
+| **v2.0** | Class-based UVM + SVA + Coverage | ⏳ 規劃中 | 需商業模擬器 VCS / Questa（無授權則無法驗證） |
 
-### v2.0 目標（Class-based UVM，需 VCS/Questa）
-
-| Task | 聚焦 | 技術挑戰 |
-|------|------|----------|
-| **C-01** | Transaction Class | `uvm_sequence_item`、`rand en/mode`、`convert2string` |
-| **C-02** | Interface + Driver | `virtual interface`、`uvm_driver`、`seq_item_port` |
-| **C-03** | Monitor + Scoreboard | `uvm_monitor`、`analysis_port`、`uvm_subscriber` 參考模型 |
-| **C-04** | Sequencer + Sequence | `uvm_sequencer`、`body()`、virtual sequence |
-| **C-05** | Agent + Environment | agent 封裝、active/passive 模式、env 組裝 |
-| **C-06** | Functional Coverage | `covergroup`：`en × mode × count`、環繞 bin、cross |
-| **C-07** | Tests + Regression | `uvm_test`、factory override、多 seed 回歸腳本 |
-| **C-08** | TLM 全面替換 | 移除全域變數與階層引用，改用 port/export |
-| **C-09** | v2.0 釋出 | `git tag v2.0-counter-uvm-class`、README/波型/報告完成 |
+> **注意**：v2.0 的 class-based UVM、`covergroup`、SVA 斷言等功能依賴商業模擬器（VCS / Questa），目前無授權，無法在 EDA Playground 驗證，因此 v1.x 維持在可執行的 module-based 架構。
 
 ---
 
