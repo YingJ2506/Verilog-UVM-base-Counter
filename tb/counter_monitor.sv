@@ -35,7 +35,7 @@ module counter_monitor(
             $display("[MONITOR] @%0t Observed: en=%0d, mode=%0d, count_out=%0d",
                      $time, en_dly, mode_dly, count_out_dly);
 
-            top_tb.scoreboard.add_observed_data(en_dly, mode_dly, count_out_dly);
+            counter_tb.scoreboard.add_observed_data(en_dly, mode_dly, count_out_dly);
         end
     end
 endmodule

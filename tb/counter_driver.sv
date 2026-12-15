@@ -24,7 +24,7 @@ module counter_driver(
             driving_done <= 0;
         end else if (start_driving == 1 && driving_done == 0) begin
             // Fetch next item from the transaction pool
-            top_tb.trans_pool.get_transaction(trans_id, local_en, local_mode);
+            counter_tb.trans_pool.get_transaction(trans_id, local_en, local_mode);
 
             // Drive DUT inputs (UVM driver::drive_item equivalent)
             en   <= local_en;

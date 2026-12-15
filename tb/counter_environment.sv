@@ -75,6 +75,6 @@ module counter_environment(
         $display("[ENV] Test environment completed");
 
         // extract_phase / check_phase / report_phase equivalent
-        top_tb.scoreboard.final_report();
+        counter_tb.scoreboard.final_report();
     end
 endmodule
