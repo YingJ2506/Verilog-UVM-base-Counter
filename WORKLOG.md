@@ -53,6 +53,21 @@
 - **導向模式**：在 `counter_tb.sv` 初始區塊設 `test_mode = 1`，或在 EDA Playground 貼上後手動改為 1
 - 需在 EDA Playground 跑通，確認 `=== TEST PASSED ===` 仍成立
 
+### 2026-12-15 | v1.1 C-12 SVA 協定檢查器
+
+**目標**：新建 `tb/counter_sva.sv`，用 `bind counter_dut` 綁定到 DUT，加入 7 項通用基礎 SVA 斷言。
+
+### 執行動作
+1. 新建 `tb/counter_sva.sv`：7 項斷言（A1 reset 值、A2 hold、A3 上數、A4 下數、A5 上數環繞、A6 下數環繞、A7 範圍檢查）
+2. `tb/counter_tb_all.sv`：同步加入 `counter_sva` 模組與 `bind` 語句
+3. `counter_driver`、`counter_environment`、`counter_tb.sv`：**無需改動**（bind 在 counter_sva 內部完成）
+4. **重要**：Icarus Verilog 對 SVA 的支援有限，若 EDA Playground 編譯失敗，C-12 需移至 v2.0（class-based UVM，使用 VCS/Questa）
+
+### 驗證方式
+- 在 EDA Playground 貼上 `tb/counter_tb_all.sv`，Run
+- 若 SVA 編譯通過 → Console 應不出現斷言違規訊息
+- 若編譯失敗（Icarus 不支援 SVA）→ 視為已知限制，C-12 移至 v2.0
+
 ### 待辦
 - [x] EDA Playground 驗證通過（PASS COUNT: 25，v1.0）
 - [x] WIDTH=4 驗證通過（15→0 正確變化）
@@ -61,9 +76,11 @@
 - [x] C-10 WIDTH 參數化傳遞（程式碼已改，EDA Playground 驗證通過）
 - [x] Commit + Push C-10 變更
 - [x] 波型圖片 Commit + Push（counter-1.1-width4.png, counter-1.1-width8.png）
-- [x] C-11 導向測試 + 邊界測試（程式碼已改，待 EDA Playground 驗證）
-- [ ] Commit + Push C-11 變更（等您確認 EDA Playground 跑通後）
-- [ ] 啟動 C-12：SVA 協定檢查器
+- [x] C-11 導向測試 + 邊界測試（程式碼已改，EDA Playground 驗證通過）
+- [x] Commit + Push C-11 變更
+- [x] C-12 SVA 協定檢查器（程式碼已改，待 EDA Playground 驗證 SVA 編譯）
+- [ ] Commit + Push C-12 變更（等您確認 EDA Playground 跑通後）
+- [ ] 啟動 v1.2：進階驗證（多 seed、覆蓋率、CI 腳本）
 
 ---
 

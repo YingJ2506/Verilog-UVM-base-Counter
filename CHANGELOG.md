@@ -10,9 +10,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Completed (v1.1 - Module-based Enhancement)
 - C-10: WIDTH parameter propagation to monitor/scoreboard (support 4/8/16 bit). All `[7:0]` → `[WIDTH-1:0]`, `255` → `MAX_COUNT = (2**WIDTH) - 1`.
 - C-11: Directed tests + boundary tests. Added `test_mode` input to `counter_transaction`; directed sequence: up×3, down×3, hold×2, up×2, down×2, up×1, down×1, hold×1. Set `test_mode=1` in `counter_tb` to enable.
+- C-12: SVA protocol checker. New `tb/counter_sva.sv` with 7 assertions bound to `counter_dut` via `bind`:
+  - A1: Reset value (count_out=0 after rst_n=0)
+  - A2: Hold (en=0 → count_out unchanged)
+  - A3: Up count (en=1,mode=1 → count_out+1, no wrap)
+  - A4: Down count (en=1,mode=0 → count_out-1, no wrap)
+  - A5: Wrap up (MAX_COUNT → 0)
+  - A6: Wrap down (0 → MAX_COUNT)
+  - A7: Range (count_out ≤ MAX_COUNT)
 
 ### Planned (v1.1 continued)
-- C-12: SVA protocol checker (`bind` module: enable/mode/wrap/line-held assertions).
+- (None — C-10 ~ C-12 all completed)
 
 ### Planned (v1.2 - Module-based Advanced)
 - C-13: Multi-seed regression, CI-friendly scripts, functional coverage (if Icarus supports covergroup).
