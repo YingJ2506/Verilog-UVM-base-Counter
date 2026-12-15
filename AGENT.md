@@ -87,7 +87,7 @@
 |------|------|------|----------|
 | **C-10** | **v1.1** | **WIDTH 參數化傳遞** ✅ Done | Monitor/Scoreboard 吃參數、支援 4/8/16 bit、環繞邏輯參數化 |
 | **C-11** | **v1.1** | **導向測試 + 邊界測試** ✅ Done (code) | 環繞、背靠背、模式切換、保持；test_mode=1 啟用導向序列 |
-| **C-12** | **v1.1** | **SVA 協定檢查器** ✅ Done (code) | `bind counter_dut`、7 項通用基礎斷言（reset/hold/up/down/wrap/range） |
+| **C-12** | **v2.0** | **SVA 協定檢查器** ⏳ Moved to v2.0 | Icarus 不支援 SVA，需 VCS/Questa；`bind counter_dut` 斷言遷至 class-based 版本 |
 | **C-13** | **v1.2** | **進階驗證/覆蓋率/回歸** | 多 seed、CI 友善腳本、功能覆蓋率（視 Icarus 支援度） |
 | **C-01** | **v2.0** | Transaction Class | `uvm_sequence_item`、`rand en/mode`、`convert2string` |
 | **C-02** | **v2.0** | Interface + Driver | `virtual interface`、`uvm_driver`、`seq_item_port` |
